@@ -1,5 +1,5 @@
 import * as PACKAGE from '../../../package.json';
-import {BANNER, GLOBAL_REQUIRES_ES6, SOURCE_MAP} from '../../constant';
+import {BANNER, GLOBAL_REQUIRES_ES6, SITE_MEDIAWIKI_VERSION, SOURCE_MAP} from '../../constant';
 import {type BabelFileResult, type TransformOptions, transformAsync} from '@babel/core';
 import type {BuiltFile, DefaultDefinition, SourceFiles} from '../types';
 import {type OutputFile, build as esbuild} from 'esbuild';
@@ -33,6 +33,26 @@ const writeFile = (outputFilePath: string, sourceCode: string) => {
 	});
 
 	writeFileContent(outputFilePath, sourceCode);
+};
+
+/**
+ * Vue SFC `<style>` blocks are compiled with a `/* sfc-style:<absolute path> *\/` comment. The
+ * absolute path depends on the checkout location, which would make `dist` differ between machines
+ * even when the sources are identical. Normalize it to a repository-relative path with POSIX
+ * separators so that builds are reproducible.
+ *
+ * @private
+ * @param {string} sourceCode The compiled CSS
+ * @return {string} The CSS with normalized `sfc-style` comments
+ */
+const normalizeSfcStyleComments = (sourceCode: string): string => {
+	return sourceCode.replace(/\/\* sfc-style:([^*]+?) \*\//g, (_comment, fileReference: string) => {
+		const queryIndex = fileReference.indexOf('?');
+		const filePath = queryIndex === -1 ? fileReference : fileReference.slice(0, queryIndex);
+		const query = queryIndex === -1 ? '' : fileReference.slice(queryIndex);
+		const relativePath = path.relative(__rootDir, filePath).split(path.sep).join('/');
+		return `/* sfc-style:~/${relativePath}${query} */`;
+	});
 };
 
 /**
@@ -143,9 +163,90 @@ const generateTransformOptions = () => {
 				{
 					bugfixes: true, // FIXME: Remove when updating to Babel 8
 					corejs: {
-						version: PACKAGE.devDependencies['core-js'].match(/\d+(?:.\d+){0,2}/)?.[0] ?? '3.41',
+						version: PACKAGE.devDependencies['core-js'].match(/\d+(?:.\d+){0,2}/)?.[0] ?? '3.49',
 					},
-					exclude: ['web.dom-collections.for-each', 'web.dom-collections.iterator'],
+					exclude: [
+						'es.array.buffer.detached',
+						'es.array.buffer.transfer',
+						'es.array.buffer.transfer-to-fixed-length',
+						'es.array.includes',
+						'es.array.push',
+						'es.array.to-reversed',
+						'es.array.to-sorted',
+						'es.array.to-spliced',
+						'es.iterator.constructor',
+						'es.iterator.every',
+						'es.iterator.filter',
+						'es.iterator.find',
+						'es.iterator.flat-map',
+						'es.iterator.for-each',
+						'es.iterator.map',
+						'es.iterator.reduce',
+						'es.iterator.some',
+						'es.iterator.to-array',
+						'es.json.parse',
+						'es.json.stringify',
+						'es.map.get-or-insert',
+						'es.map.get-or-insert-computed',
+						'es.regexp.flags',
+						'es.set.difference.v2',
+						'es.set.intersection.v2',
+						'es.set.is-disjoint-from.v2',
+						'es.set.is-subset-of.v2',
+						'es.set.is-superset-of.v2',
+						'es.set.symmetric-difference.v2',
+						'es.set.union.v2',
+						'es.typed-array.to-reversed',
+						'es.typed-array.to-sorted',
+						'es.typed-array.with',
+						'es.uint8-array.set-from-base64',
+						'es.uint8-array.set-from-hex',
+						'es.uint8-array.to-base64',
+						'es.uint8-array.to-hex',
+						'es.weak-map.get-or-insert',
+						'es.weak-map.get-or-insert-computed',
+						'esnext.array.buffer.detached',
+						'esnext.array.buffer.transfer',
+						'esnext.array.buffer.transfer-to-fixed-length',
+						'esnext.array.to-reversed',
+						'esnext.array.to-sorted',
+						'esnext.array.to-spliced',
+						'esnext.iterator.constructor',
+						'esnext.iterator.every',
+						'esnext.iterator.filter',
+						'esnext.iterator.find',
+						'esnext.iterator.flat-map',
+						'esnext.iterator.for-each',
+						'esnext.iterator.map',
+						'esnext.iterator.reduce',
+						'esnext.iterator.some',
+						'esnext.iterator.to-array',
+						'esnext.json.parse',
+						'esnext.map.get-or-insert',
+						'esnext.map.get-or-insert-computed',
+						'esnext.set.difference.v2',
+						'esnext.set.intersection.v2',
+						'esnext.set.is-disjoint-from.v2',
+						'esnext.set.is-subset-of.v2',
+						'esnext.set.is-superset-of.v2',
+						'esnext.set.symmetric-difference.v2',
+						'esnext.set.union.v2',
+						'esnext.typed-array.to-reversed',
+						'esnext.typed-array.to-sorted',
+						'esnext.typed-array.with',
+						'esnext.uint8-array.set-from-base64',
+						'esnext.uint8-array.set-from-hex',
+						'esnext.uint8-array.to-base64',
+						'esnext.uint8-array.to-hex',
+						'esnext.weak-map.get-or-insert',
+						'esnext.weak-map.get-or-insert-computed',
+						'web.dom-collections.for-each',
+						'web.dom-collections.iterator',
+						'web.dom-exception.stack',
+						'web.url-search-params.delete',
+						'web.url-search-params.has',
+						'web.url-search-params.size',
+					],
 					include: [] as string[],
 					modules: 'commonjs',
 					useBuiltIns: 'usage',
@@ -154,7 +255,6 @@ const generateTransformOptions = () => {
 		],
 		compact: false,
 		plugins: [
-			'@mrhenry/core-web',
 			path.join(__rootDir, 'scripts/modules/plugins/babel-plugin-convert-comments.ts'),
 			path.join(__rootDir, 'scripts/modules/plugins/babel-plugin-import-polyfills.ts'),
 		],
@@ -162,26 +262,65 @@ const generateTransformOptions = () => {
 	} as const satisfies TransformOptions;
 
 	if (GLOBAL_REQUIRES_ES6) {
-		// 以下关键字和运算符无法被 MediaWiki（>= 1.39）的 JavaScript 压缩器良好支持，即使设置了 requiresES6 标识
-		// The following keywords and operators are not well supported by MediaWiki's (>= 1.39) JavaScript minifier, even if the `requiresES6` flag is true
-		options.presets[0][1].include.push(
-			// keywords
-			// ES2015
-			'transform-for-of', // transform for-of loops
-			'transform-template-literals', // `foo${bar}` -> 'foo'.concat(bar)
-			// ES2017
-			'transform-async-to-generator', // transform async/await to generator
-			// ES2018
-			'transform-async-generator-functions', // transform async generator to normal generator
-			// ES2020
-			'transform-optional-chaining', // foo?.bar
-			// operators
-			// ES2020
-			'transform-nullish-coalescing-operator', // foo ?? bar
-			// ES2021
-			'transform-logical-assignment-operators', // foo ??= bar
-			'transform-numeric-separator' // 1_000 -> 1000
-		);
+		// 各 MediaWiki 版本内置的 JavaScript 压缩器（wikimedia/minify）对 ES 语法的支持情况：
+		// The support status of ES syntaxes by the JavaScript minifier (wikimedia/minify) bundled with each MediaWiki version:
+		// - ES6（for-of、模板字符串）：minify 2.2.0（MW 1.39 及以上） / ES6 (for-of, template literals): minify 2.2.0 (MW >= 1.39)
+		// - async/await：minify 2.7.0（MW 1.41 及以上）/ async/await: minify 2.7.0 (MW >= 1.41)
+		// - `??`：minify 2.8.0（MW 1.42 及以上）/ `??`: minify 2.8.0 (MW >= 1.42)
+		// - 对象属性中的 async 方法：minify 2.9.0（MW 1.43 及以上）/ async methods as property values: minify 2.9.0 (MW >= 1.43)
+		// - `?.`、`??=`、`||=`、`&&=`、数字分隔符：minify 2.11.0（MW 1.45 及以上）才支持；2.9.0 及更早版本会把 `?.` 误解析为三元运算符
+		//   `?.`, `??=`, `||=`, `&&=` and numeric separators are supported since minify 2.11.0 (MW >= 1.45); versions <= 2.9.0 mis-parse `?.` as a ternary operator
+		const [majorVersion = 0, minorVersion = 0] = SITE_MEDIAWIKI_VERSION.split('.').map(Number);
+		const isMediaWiki143OrLater = majorVersion > 1 || (majorVersion === 1 && minorVersion >= 43);
+		if (isMediaWiki143OrLater) {
+			// MediaWiki >= 1.43（minify 2.9.0）：仅降级压缩器尚不支持的语法
+			// MediaWiki >= 1.43 (minify 2.9.0): only downgrade syntaxes that are still unsupported by the minifier
+			options.presets[0][1].include.push(
+				// ES2020
+				'transform-optional-chaining', // foo?.bar
+				'transform-nullish-coalescing-operator', // foo ?? bar
+				// ES2021
+				'transform-logical-assignment-operators', // foo ??= bar
+				'transform-numeric-separator', // 1_000 -> 1000
+				// ES2022
+				// MediaWiki 1.47 起 Gadgets 扩展移除了 `requiresES6`，小工具脚本统一由 Peast 以 ES2019 校验，
+				// 类字段与 `??` 会使整个脚本被替换为 `mw.log.error()`，故必须降级
+				// Since MediaWiki 1.47 the Gadgets extension dropped `requiresES6`, so every gadget script is validated by Peast as ES2019;
+				// class fields and `??` would make the whole script be replaced with `mw.log.error()`, hence they must be downgraded
+				'transform-class-properties', // class Foo { bar = 1; static baz = 2; }
+				'transform-private-methods', // class Foo { #bar() {} }
+				'transform-private-property-in-object' // #bar in foo
+			);
+		} else {
+			// MediaWiki < 1.43（minify < 2.9.0）：压缩器对以下语法支持不完整，需全量降级
+			// MediaWiki < 1.43 (minify < 2.9.0): the minifier does not fully support the following syntaxes, which require full downgrades
+			options.presets[0][1].include.push(
+				// keywords
+				// ES2015
+				'transform-for-of', // transform for-of loops
+				'transform-template-literals', // `foo${bar}` -> 'foo'.concat(bar)
+				// ES2017
+				'transform-async-to-generator', // transform async/await to generator
+				// ES2018
+				'transform-async-generator-functions', // transform async generator to normal generator
+				// ES2020
+				'transform-optional-chaining', // foo?.bar
+				// operators
+				// ES2020
+				'transform-nullish-coalescing-operator', // foo ?? bar
+				// ES2021
+				'transform-logical-assignment-operators', // foo ??= bar
+				'transform-numeric-separator', // 1_000 -> 1000
+				// ES2022
+				// MediaWiki 1.47 起 Gadgets 扩展移除了 `requiresES6`，小工具脚本统一由 Peast 以 ES2019 校验，
+				// 类字段会使整个脚本被替换为 `mw.log.error()`，故必须降级
+				// Since MediaWiki 1.47 the Gadgets extension dropped `requiresES6`, so every gadget script is validated by Peast as ES2019;
+				// class fields would make the whole script be replaced with `mw.log.error()`, hence they must be downgraded
+				'transform-class-properties', // class Foo { bar = 1; static baz = 2; }
+				'transform-private-methods', // class Foo { #bar() {} }
+				'transform-private-property-in-object' // #bar in foo
+			);
+		}
 	} else {
 		// 以下关键字无法被旧版本的 MediaWiki（< 1.39）的 JavaScript 压缩器良好支持
 		// The following keywords are not well supported by the JavaScript minifier in older versions of MediaWiki (< 1.39)
@@ -262,7 +401,7 @@ const buildScript = async (
 		const fileExt = path.extname(outputPath);
 		switch (fileExt) {
 			case '.css':
-				writeFile(outputPath, text);
+				writeFile(outputPath, normalizeSfcStyleComments(text));
 				break;
 			case '.js': {
 				const transformOutput = await transform(inputFilePath, text);
@@ -302,7 +441,7 @@ const buildStyle = async (gadgetName: string, styleFileName: string, licenseText
 	});
 	const buildOutput = builtFiles[0]!.text;
 
-	writeFile(outputFilePath, buildOutput);
+	writeFile(outputFilePath, normalizeSfcStyleComments(buildOutput));
 
 	return outputFileName;
 };
@@ -623,7 +762,6 @@ const generateDefinitionItem = (
 				'excludeSites',
 				'externalPackages',
 				// Keys that no need to be specified
-				'package',
 				'targets',
 				'top',
 				'type',

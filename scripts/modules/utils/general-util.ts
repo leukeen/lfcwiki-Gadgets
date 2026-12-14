@@ -224,7 +224,8 @@ const generateBannerAndFooter = ({
 }) => {
 	licenseText = licenseText ? trim(licenseText) : '';
 
-	const prefix = isDirectly ? '' : '/**\n *\n */\n';
+	// 与求闻一致：LICENSE 文件自带 JSDoc，文件头直接以它开始，不额外插入空注释块
+	const prefix = '';
 	const code: {
 		banner: {
 			css: string;

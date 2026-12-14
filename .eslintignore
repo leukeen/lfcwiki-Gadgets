@@ -1,4 +1,10 @@
 dist/
+vendor/
+src/i18n/
+src/Util/
+src/TranslateVariants/
+src/Tippy/
+src/ScrollUpButton/
 *.json
 *.yml
 *.yaml

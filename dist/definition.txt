@@ -5,4 +5,16 @@
 </div>
 
 == appear ==
-* JSX[ResourceLoader]|JSX.js
+* hello[ResourceLoader|skins=citizen|requiresES6]|hello-index.js|hello-index.css
+* JSX[ResourceLoader|requiresES6]|JSX.js
+
+== browser ==
+* ScrollUpButton[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Tippy,ext.gadget.Util,mediawiki.util|requiresES6]|ScrollUpButton.js|ScrollUpButton.css
+
+== compatibility ==
+* i18n[ResourceLoader|hidden|requiresES6|package]|i18n.js
+* Tippy[ResourceLoader|hidden|requiresES6|package]|Tippy.js|Tippy.css
+* Util[ResourceLoader|dependencies=jquery.textSelection,mediawiki.api,mediawiki.ForeignApi,mediawiki.storage,user.options|hidden|requiresES6|package]|Util.js
+
+== sysop ==
+* TranslateVariants[ResourceLoader|dependencies=@wikimedia/codex,ext.gadget.i18n,ext.gadget.Util,mediawiki.api,mediawiki.diff.styles,mediawiki.util,vue|namespaces=8|rights=editinterface|requiresES6]|TranslateVariants.js|TranslateVariants.css

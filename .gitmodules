@@ -1,0 +1,3 @@
+[submodule "vendor/YsArchives-Gadgets"]
+	path = vendor/YsArchives-Gadgets
+	url = https://github.com/TopRealm/YsArchives-Gadgets.git

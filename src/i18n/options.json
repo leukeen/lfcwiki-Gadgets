@@ -1,0 +1,7 @@
+{
+	"defaultLanguageCode": "en",
+	"fallbackGroups": {
+		"hans": ["zh-hans", "zh-cn", "zh-sg", "zh-my"],
+		"hant": ["zh-hant", "zh-tw", "zh-hk", "zh-mo"]
+	}
+}

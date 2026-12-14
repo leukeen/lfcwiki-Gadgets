@@ -78,7 +78,7 @@ const DEFINITION_SECTION_MAP = {
  * The `User-Agent` header used when deploying
  */
 const DEPLOY_USER_AGENT =
-	'AnYiEE/AwesomeGadgets (https://github.com/AnYiEE/AwesomeGadgets; i@anyi.in)' satisfies string;
+	'LfcWiki/1.0 (https://test.wiki.leukeen.com) AwesomeGadgets (https://github.com/leukeen/lfcwiki-Gadgets)' satisfies string;
 
 /**
  * 启用此选项以自动转换`MediaWiki:Gadget-${gadgetName}`和`MediaWiki:Gadget-section-${DEFAULT_DEFINITION.section}`页面的语言变体
@@ -89,7 +89,7 @@ const DEPLOY_USER_AGENT =
  *
  * The target MediaWiki site needs to have the NoteTA template and the IT and MediaWiki public conversion group
  */
-const CONVERT_VARIANT = false satisfies boolean;
+const CONVERT_VARIANT = true satisfies boolean;
 
 /**
  * 语言变体列表
@@ -128,14 +128,27 @@ const VARIANTS = [
  * Note: By default, Gadget extensions do not support gadgets that have both the `default` and `requiresES6` flags. If you need to bypass server-side syntax validation for gadgets with the `default` flag, you should [modify the Gadget extension yourself](https://git.qiuwen.net.cn/Fork/mediawiki-extensions-Gadgets/commit/21e2b34). Otherwise, **DO NOT** set this option to true
  *
  */
-const GLOBAL_REQUIRES_ES6 = false satisfies boolean;
+const GLOBAL_REQUIRES_ES6 = true satisfies boolean;
+
+/**
+ * 部署目标站点所使用的 MediaWiki 版本（大版本.小版本，如`1.43`）
+ *
+ * 用于决定 Babel 语法降级的范围：MediaWiki 1.43 起 JS 压缩器（wikimedia/minify 2.9.0）已支持 for-of、模板字符串、async/await、`??`等语法；
+ * 更早版本的压缩器对这些语法的支持不完整，需要全量降级。站点升级后应同步更新此值
+ *
+ * The MediaWiki version (major.minor, e.g. `1.43`) used by the target site for deployment
+ *
+ * It determines the scope of Babel syntax downgrades: since MediaWiki 1.43, the JS minifier (wikimedia/minify 2.9.0) supports for-of, template literals, async/await, `??`, etc.;
+ * the minifiers in earlier versions do not fully support these syntaxes, which require full downgrades. Update this value accordingly after the site upgrades
+ */
+const SITE_MEDIAWIKI_VERSION = '1.47' satisfies string;
 
 /**
  * 部署时请求目标 MediaWiki 网站 API 的最大并发数，上限为 256
  *
  * The maximum concurrency number of requests to the API during deployment, the upper limit is 256
  */
-const MAX_CONCURRENCY = 16 satisfies number;
+const MAX_CONCURRENCY = 4 satisfies number;
 
 /**
  * 启用此选项会为全部小工具生成内联源映射
@@ -146,7 +159,7 @@ const MAX_CONCURRENCY = 16 satisfies number;
  *
  * Note: You need to append the `debug=1` parameter in the URL for it to have an actual effect when debugging in the browser console. This is because inline source mapping is treated as a type of comment, and MediaWiki's JavaScript minifier will delete comments by default
  */
-const SOURCE_MAP = true satisfies boolean;
+const SOURCE_MAP = false satisfies boolean;
 
 export {
 	BANNER,
@@ -157,6 +170,7 @@ export {
 	CONVERT_VARIANT,
 	VARIANTS,
 	GLOBAL_REQUIRES_ES6,
+	SITE_MEDIAWIKI_VERSION,
 	MAX_CONCURRENCY,
 	SOURCE_MAP,
 };
