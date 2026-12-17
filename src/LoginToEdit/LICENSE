@@ -1,0 +1,13 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @upstream {@link https://git.qiuwen.net.cn/InterfaceAdmin/QiuwenGadgets/src/branch/master/src/LoginToEdit}
+ * @source {@link https://github.com/leukeen/lfcwiki-Gadgets/tree/master/src/LoginToEdit}
+ * @license CC-BY-SA-4.0 {@link https://wiki.leukeen.com/H:CC-BY-SA-4.0}
+ */
+
+/**
+ * 本小工具改编自求闻百科 QiuwenGadgets 的 LoginToEdit（CC-BY-SA-4.0），
+ * 弹窗部分改用阅读列表扩展（ReadingLists）的 CtaDialog 样式实现。
+ */

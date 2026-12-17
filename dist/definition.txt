@@ -9,6 +9,7 @@
 * JSX[ResourceLoader|requiresES6]|JSX.js
 
 == browser ==
+* LoginToEdit[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.util|hidden|skins=citizen|requiresES6]|LoginToEdit.js|LoginToEdit.css
 * ScrollUpButton[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Tippy,ext.gadget.Util,mediawiki.util|requiresES6]|ScrollUpButton.js|ScrollUpButton.css
 
 == compatibility ==

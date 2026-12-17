@@ -1,0 +1,9 @@
+{
+	"enable": true,
+	"description": "<sup><abbr title=\"默认为所有用户启用\">D</abbr></sup><span id=\"Gadget-LoginToEdit\"></span> 未登录时点击「编辑」弹出登录提示，弹窗样式与阅读列表「保存页面」一致",
+	"section": "browser",
+	"default": true,
+	"dependencies": ["ext.gadget.i18n", "ext.gadget.Util", "mediawiki.util"],
+	"hidden": true,
+	"skins": ["citizen"]
+}

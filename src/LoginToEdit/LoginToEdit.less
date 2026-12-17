@@ -1,0 +1,13 @@
+/**
+ * 本小工具改编自求闻百科 QiuwenGadgets 的 LoginToEdit（CC-BY-SA-4.0），
+ * 弹窗部分改用阅读列表扩展（ReadingLists）的 CtaDialog 样式实现。
+ */
+
+// sticky 头那一排按钮由皮肤在服务端按 portlet 数据渲染（StickyHeader.mustache 的
+// {{#array-icon-buttons}}），客户端拿不到生成时机，改不了它出不出现。
+// 而「查看」分组或「更多」里已经有「查看源代码」的入口，栏上这一格是重复的。
+// 显隐本来就是样式的事，交给样式层：id 选择器（1-0-0）压过 .cdx-button（0-1-0），
+// 不用 !important，也不必用 JS 写内联样式去跟皮肤抢优先级。
+#ca-viewsource-sticky-header {
+	display: none;
+}

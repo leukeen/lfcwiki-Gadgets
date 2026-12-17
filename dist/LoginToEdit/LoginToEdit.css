@@ -1,0 +1,51 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @upstream {@link https://git.qiuwen.net.cn/InterfaceAdmin/QiuwenGadgets/src/branch/master/src/LoginToEdit}
+ * @source {@link https://github.com/leukeen/lfcwiki-Gadgets/tree/master/src/LoginToEdit}
+ * @license CC-BY-SA-4.0 {@link https://wiki.leukeen.com/H:CC-BY-SA-4.0}
+ */
+
+/**
+ * 本小工具改编自求闻百科 QiuwenGadgets 的 LoginToEdit（CC-BY-SA-4.0），
+ * 弹窗部分改用阅读列表扩展（ReadingLists）的 CtaDialog 样式实现。
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* src/LoginToEdit/LoginToEdit.less */
+#ca-viewsource-sticky-header {
+  display: none;
+}
+
+/* esbuild-css-modules-plugin-ns-css:src/LoginToEdit/modules/ctaDialog.module.less */
+.ctaDialog-module__actions_wtJz3q__4100 {
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  display: flex;
+}
+.ctaDialog-module__actions_wtJz3q__4100 .cdx-button {
+  max-width: none;
+}
+.ctaDialog-module__illustration_wtJz3q__4100 {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  height: 8em;
+  margin-top: 16px;
+}
+
+/* </nowiki> */
+
