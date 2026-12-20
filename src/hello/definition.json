@@ -1,6 +1,0 @@
-{
-	"enable": true,
-	"description": "示例：在个人工具区添加一个测试链接",
-	"section": "appear",
-	"skins": ["citizen"]
-}

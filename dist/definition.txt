@@ -5,15 +5,15 @@
 </div>
 
 == appear ==
-* hello[ResourceLoader|skins=citizen|requiresES6]|hello-index.js|hello-index.css
-* JSX[ResourceLoader|requiresES6]|JSX.js
+* LoginToEdit[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.util|hidden|skins=citizen|requiresES6]|LoginToEdit.js|LoginToEdit.css
 
 == browser ==
-* LoginToEdit[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.util|hidden|skins=citizen|requiresES6]|LoginToEdit.js|LoginToEdit.css
 * ScrollUpButton[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Tippy,ext.gadget.Util,mediawiki.util|requiresES6]|ScrollUpButton.js|ScrollUpButton.css
 
 == compatibility ==
 * i18n[ResourceLoader|hidden|requiresES6|package]|i18n.js
+* JSX[ResourceLoader|hidden|requiresES6]|JSX.js
+* SiteCommon_Templates[ResourceLoader|default|hidden|requiresES6]|SiteCommon_Templates.css
 * Tippy[ResourceLoader|hidden|requiresES6|package]|Tippy.js|Tippy.css
 * Util[ResourceLoader|dependencies=jquery.textSelection,mediawiki.api,mediawiki.ForeignApi,mediawiki.storage,user.options|hidden|requiresES6|package]|Util.js
 
