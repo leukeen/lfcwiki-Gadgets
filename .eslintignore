@@ -5,6 +5,7 @@ src/Util/
 src/TranslateVariants/
 src/Tippy/
 src/ScrollUpButton/
+src/HideConversionTab/
 *.json
 *.yml
 *.yaml

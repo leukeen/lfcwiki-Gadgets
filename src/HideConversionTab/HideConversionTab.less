@@ -1,0 +1,47 @@
+/**
+ * 繁简转换：默认隐藏「不转换」「简体」「繁體」三个变体标签，可在参数设置里自行关闭。
+ *
+ * 三个标签在 MediaWiki 输出里恒为 `#ca-varlang-0/1/2`：序号只跟 LanguageConverter
+ * 的变体顺序（zh / zh-hans / zh-hant）有关，与皮肤无关。Citizen 把整串 li 收进语言
+ * 下拉卡，id 不变，第一组规则就够覆盖页头与手机端；属地变体（大陆简体、香港繁體等）
+ * 从 3 号开始，不受影响。
+ *
+ * `#ca-variants-*` 一组是 Vector 2022 的变体菜单形态，本站没有这个 id，
+ * 按搬运惯例原样保留，不作删改。
+ */
+
+#ca-varlang {
+	&-0,
+	&-1,
+	&-2 {
+		display: none !important;
+	}
+}
+
+#ca-variants {
+	&-zh,
+	&-zh-Hans,
+	&-zh-Hant {
+		display: none !important;
+	}
+}
+
+/**
+ * 本地追加（非上游内容·补丁）：Citizen 滚动时会克隆页头做浮动标题栏，克隆逻辑在
+ * `skins.citizen.scripts/stickyHeader.js` 的 `prepareMenuDropdown()` 里把每个带 id 的
+ * 条目剥掉 id（上游注释：`Remove the id attribute to prevent duplicate ids`），只留 class。
+ * 于是上面按 id 的两组规则打不到浮动栏里那一份，三项会在浮动栏重新冒出来。
+ *
+ * 上游只对行为做了补偿 —— 剥 id 之前先把原 id 写进 `data-mw-citizen-click-target`，
+ * 让点击转回原位节点（#1100）；样式侧没有对应机制，因此在这里用 class 兜底。
+ * 之所以不用 id 的变体：class 由 MediaWiki 核心写入（`ca-variants-<变体码>`），与皮肤无关，
+ * 克隆时也会保留，是复制后唯一还靠得住的标识。
+ *
+ * 必须用 `~=`（按 token 精确匹配）：属地变体 `ca-variants-zh-Hans-CN`、
+ * `ca-variants-zh-Hant-HK` 与要隐藏的三个是前缀包含关系，`^=` / `*=` 会连它们一起杀掉。
+ */
+li[class~='ca-variants-zh'],
+li[class~='ca-variants-zh-Hans'],
+li[class~='ca-variants-zh-Hant'] {
+	display: none !important;
+}
