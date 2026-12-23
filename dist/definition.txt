@@ -5,6 +5,7 @@
 </div>
 
 == appear ==
+* HeaderTooltip[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Tippy,ext.gadget.Util|skins=citizen,vector-2022,minerva|requiresES6]|HeaderTooltip.js
 * HideConversionTab[ResourceLoader|default|requiresES6]|HideConversionTab.css
 * LoginToEdit[ResourceLoader|default|dependencies=ext.gadget.i18n,ext.gadget.Util,mediawiki.util|hidden|skins=citizen|requiresES6]|LoginToEdit.js|LoginToEdit.css
 

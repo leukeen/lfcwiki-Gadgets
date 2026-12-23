@@ -1,0 +1,8 @@
+{
+	"enable": true,
+	"description": "<sup><abbr title=\"默认为所有用户启用\">D</abbr></sup><span id=\"Gadget-HeaderTooltip\"></span> 为站点导航栏图标按钮补充悬浮提示",
+	"section": "appear",
+	"default": true,
+	"skins": ["citizen", "vector-2022", "minerva"],
+	"dependencies": ["ext.gadget.i18n", "ext.gadget.Tippy", "ext.gadget.Util"]
+}
