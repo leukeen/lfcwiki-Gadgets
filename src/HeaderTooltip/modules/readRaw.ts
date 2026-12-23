@@ -21,7 +21,10 @@ const readClickTarget = (element: HTMLElement): string => {
 		return '';
 	}
 
-	return source.getAttribute('title') || (source.textContent ?? '').trim();
+	// 桌面端公民把 `p-views` 的标签自身渲染成 `a.cdx-button`，本脚本会先给它们换提示，
+	// 顺手把 title 迁进 `data-lfc-tooltip` 并删掉原属性；这里只读 title 的话，
+	// 浮动栏那一份就永远拿不到快捷键，只能退到 textContent
+	return source.getAttribute('title') || source.dataset['lfcTooltip'] || (source.textContent ?? '').trim();
 };
 
 /**

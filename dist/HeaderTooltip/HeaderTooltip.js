@@ -108,7 +108,7 @@ var readClickTarget = (element) => {
   if (!source) {
     return "";
   }
-  return source.getAttribute("title") || ((_source$textContent = source.textContent) !== null && _source$textContent !== void 0 ? _source$textContent : "").trim();
+  return source.getAttribute("title") || source.dataset["lfcTooltip"] || ((_source$textContent = source.textContent) !== null && _source$textContent !== void 0 ? _source$textContent : "").trim();
 };
 var readRaw = (element) => {
   const title = element.getAttribute("title");
