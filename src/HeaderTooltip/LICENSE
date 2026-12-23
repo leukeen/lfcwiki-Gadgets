@@ -2,6 +2,8 @@
  * SPDX-License-Identifier: CC-BY-SA-4.0
  * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
  *
+ * @author 04fromLF <i.s4.pw>
  * @source {@link https://github.com/leukeen/lfcwiki-Gadgets/tree/master/src/HeaderTooltip}
+ * @base {@link https://wiki.leukeen.com/MediaWiki:Gadget-HeaderTooltip.js}
  * @license CC-BY-SA-4.0 {@link https://wiki.leukeen.com/H:CC-BY-SA-4.0}
  */
