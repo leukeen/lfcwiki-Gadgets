@@ -1,0 +1,127 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://zh.wikipedia.org/wiki/MediaWiki:Gadget-hantsect.css}
+ * @source {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/HanSect}
+ * @license CC-BY-SA-4.0 {@link https://youshou.wiki/wiki/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* src/HanSect/HanSect.less */
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .ve-ui-surface-source .mw-parser-output > p,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .ve-ui-surface-source .mw-parser-output section > p,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .ve-ui-surface-source .mw-parser-output section > .citizen-section-body > p {
+  text-indent: inherit !important;
+  line-height: inherit !important;
+}
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > p,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > p,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > p {
+  text-indent: 2em;
+  line-height: 1.75;
+}
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > p > *,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > p > *,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > p > * {
+  text-indent: 0;
+}
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > ol {
+  margin-left: 3em;
+}
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > ul > :not(ul):not(ol):not(li),
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > ol > :not(ul):not(ol):not(li),
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > ul > :not(ul):not(ol):not(li),
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > ol > :not(ul):not(ol):not(li),
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > ul > :not(ul):not(ol):not(li),
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > ol > :not(ul):not(ol):not(li) {
+  margin-left: 0;
+}
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output ul > li > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output ul > li > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output ol > li > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output ol > li > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section ul > li > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section ul > li > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section ol > li > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section ol > li > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body ul > li > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body ul > li > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body ol > li > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body ol > li > ol {
+  margin-left: 1em;
+}
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > ol,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > ul,
+body.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > .citizen-section-body > ol {
+  line-height: 1.75;
+}
+.hansect > p,
+.hansect > .citizen-section-body > p {
+  text-indent: 2em;
+  line-height: 1.75;
+}
+.hansect > p > *,
+.hansect > .citizen-section-body > p > * {
+  text-indent: 0;
+}
+.hansect > ul,
+.hansect > ol,
+.hansect > .citizen-section-body > ul,
+.hansect > .citizen-section-body > ol {
+  margin-left: 3em;
+}
+.hansect > ul > :not(ul):not(ol):not(li),
+.hansect > ol > :not(ul):not(ol):not(li),
+.hansect > .citizen-section-body > ul > :not(ul):not(ol):not(li),
+.hansect > .citizen-section-body > ol > :not(ul):not(ol):not(li) {
+  margin-left: 0;
+}
+.hansect ul > li > ul,
+.hansect ul > li > ol,
+.hansect ol > li > ul,
+.hansect ol > li > ol,
+.hansect > .citizen-section-body ul > li > ul,
+.hansect > .citizen-section-body ul > li > ol,
+.hansect > .citizen-section-body ol > li > ul,
+.hansect > .citizen-section-body ol > li > ol {
+  margin-left: 1em;
+}
+.hansect > ul,
+.hansect > ol,
+.hansect > .citizen-section-body > ul,
+.hansect > .citizen-section-body > ol {
+  line-height: 1.75;
+}
+body.skin-citizen.ns-subject:not(.ext-discussiontools-replytool-enabled):not(.ext-discussiontools-newtopictool-enabled) .mw-parser-output section > ul.gallery {
+  margin-left: 2em;
+}
+.mw-templatedata-doc-wrap p.mw-templatedata-doc-desc > p {
+  text-indent: 2em;
+  line-height: 1.75;
+}
+.mw-templatedata-doc-wrap p.mw-templatedata-doc-desc > p > * {
+  text-indent: 0;
+}
+
+/* </nowiki> */
+

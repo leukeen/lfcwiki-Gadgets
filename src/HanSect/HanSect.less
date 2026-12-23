@@ -1,0 +1,47 @@
+@import (reference) './modules/textIndent.less';
+
+@body_not_selector: ~'.ext-discussiontools-replytool-enabled, .ext-discussiontools-newtopictool-enabled';
+@hansect_selector: ~'.hansect';
+@citizen_section_body: ~'.citizen-section-body';
+
+/* 编辑预览：源码模式下正文不缩进，跟编辑器保持同一行距 */
+body.ns-subject:not(@{body_not_selector}) .ve-ui-surface-source .mw-parser-output {
+	&,
+	section,
+	section > @{citizen_section_body} {
+		& > p {
+			text-indent: unset !important;
+			line-height: unset !important;
+		}
+	}
+}
+
+/* 正文：Citizen 把 section 内容收进 .citizen-section-body，p 不再是 section 的直接子元素 */
+body.ns-subject:not(@{body_not_selector}) .mw-parser-output {
+	&,
+	section,
+	section > @{citizen_section_body} {
+		.p_textIndent_2em();
+		.ul_ol_marginLeft();
+	}
+}
+
+@{hansect_selector} {
+	&,
+	& > @{citizen_section_body} {
+		.p_textIndent_2em();
+		.ul_ol_marginLeft();
+	}
+}
+
+/* 画廊：ul_ol_marginLeft() 统一给 3em，图集在 Citizen 下收回 2em */
+body.skin-citizen.ns-subject:not(@{body_not_selector}) .mw-parser-output {
+	section > ul.gallery {
+		margin-left: 2em;
+	}
+}
+
+/* TemplateData */
+.mw-templatedata-doc-wrap p.mw-templatedata-doc-desc {
+	.p_textIndent_2em();
+}
