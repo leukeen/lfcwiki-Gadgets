@@ -2,13 +2,14 @@
 
 @body_not_selector: ~'.ext-discussiontools-replytool-enabled, .ext-discussiontools-newtopictool-enabled';
 @hansect_selector: ~'.hansect';
-@citizen_section_body: ~'.citizen-section-body';
+// section 的内层正文容器：核心 OutputTransform 用前者，旧版 Citizen 用后者
+@section_content: ~':is(.mw-collapsible-content, .citizen-section-body)';
 
 /* 编辑预览：源码模式下正文不缩进，跟编辑器保持同一行距 */
 body.ns-subject:not(@{body_not_selector}) .ve-ui-surface-source .mw-parser-output {
 	&,
 	section,
-	section > @{citizen_section_body} {
+	section > @{section_content} {
 		& > p {
 			text-indent: unset !important;
 			line-height: unset !important;
@@ -16,11 +17,12 @@ body.ns-subject:not(@{body_not_selector}) .ve-ui-surface-source .mw-parser-outpu
 	}
 }
 
-/* 正文：Citizen 把 section 内容收进 .citizen-section-body，p 不再是 section 的直接子元素 */
+/* 正文：带标题的 section 里，核心把标题之后的节点收进 .mw-collapsible-content，
+   p 不再是 section 的直接子元素，所以要连正文容器一起算进来 */
 body.ns-subject:not(@{body_not_selector}) .mw-parser-output {
 	&,
 	section,
-	section > @{citizen_section_body} {
+	section > @{section_content} {
 		.p_textIndent_2em();
 		.ul_ol_marginLeft();
 	}
@@ -28,7 +30,7 @@ body.ns-subject:not(@{body_not_selector}) .mw-parser-output {
 
 @{hansect_selector} {
 	&,
-	& > @{citizen_section_body} {
+	& > @{section_content} {
 		.p_textIndent_2em();
 		.ul_ol_marginLeft();
 	}
@@ -36,7 +38,8 @@ body.ns-subject:not(@{body_not_selector}) .mw-parser-output {
 
 /* 画廊：ul_ol_marginLeft() 统一给 3em，图集在 Citizen 下收回 2em */
 body.skin-citizen.ns-subject:not(@{body_not_selector}) .mw-parser-output {
-	section > ul.gallery {
+	section > ul.gallery,
+	section > @{section_content} > ul.gallery {
 		margin-left: 2em;
 	}
 }
