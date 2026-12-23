@@ -351,6 +351,45 @@ const loadConfig = () => {
 	return credentials;
 };
 
+const GIT_CANDIDATES = [
+	'git',
+	String.raw`C:\Program Files\Git\cmd\git.exe`,
+	'/usr/bin/git',
+	'/usr/local/bin/git',
+] as const;
+
+let resolvedGitCommand: string | undefined;
+
+/**
+ * 取得可用的 git 调用前缀
+ *
+ * Windows 上 git 常常不在 PATH 里（本项目其它地方一律以绝对路径调用），
+ * 而摘要回落是靠 shell 调 git 的：命令找不到时 exec 抛错、被上层 catch 吞掉，
+ * 摘要就成了空串，页面只能挂上 MediaWiki 的默认文案。
+ * 先探一次 `--version`，命中即缓存；命令行里带引号，兼容含空格的安装路径。
+ *
+ * @private
+ * @return {Promise<string>}
+ */
+const getGitCommand = async (): Promise<string> => {
+	if (resolvedGitCommand) {
+		return resolvedGitCommand;
+	}
+
+	for (const candidate of GIT_CANDIDATES) {
+		try {
+			await exec(`"${candidate}" --version`);
+			resolvedGitCommand = `"${candidate}"`;
+
+			return resolvedGitCommand;
+		} catch {}
+	}
+
+	resolvedGitCommand = 'git';
+
+	return resolvedGitCommand;
+};
+
 /**
  * Make editing summary
  *
@@ -382,13 +421,14 @@ async function makeEditSummary(
 ): Promise<string> {
 	const execLog = async (currentPath: string) => {
 		try {
-			const {stdout: _log} = await exec(`git log --pretty=format:"%H %s" -1 -- ${currentPath}`);
+			const git = await getGitCommand();
+			const {stdout: _log} = await exec(`${git} log --pretty=format:"%H %s" -1 -- "${currentPath}"`);
 			const log = _log.trim();
 			if (!log) {
 				return '';
 			}
 			const logSplit = log.split(' ');
-			const {stdout: _sha} = await exec(`git rev-parse --short ${logSplit.shift()}`);
+			const {stdout: _sha} = await exec(`${git} rev-parse --short ${logSplit.shift()}`);
 			return `Git commit ${_sha.trim()}: ${logSplit.join(' ')}`;
 		} catch {
 			return '';
@@ -421,9 +461,10 @@ async function makeEditSummary(
 	let sha = '';
 	let summary = '';
 	try {
-		const {stdout: _sha} = await exec('git rev-parse --short HEAD');
+		const git = await getGitCommand();
+		const {stdout: _sha} = await exec(`${git} rev-parse --short HEAD`);
 		sha = _sha.trim();
-		const {stdout: _summary} = await exec('git log --pretty=format:"%s" HEAD -1');
+		const {stdout: _summary} = await exec(`${git} log --pretty=format:"%s" HEAD -1`);
 		summary = _summary.trim();
 	} catch {}
 
