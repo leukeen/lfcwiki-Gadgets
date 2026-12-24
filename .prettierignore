@@ -5,6 +5,5 @@ src/i18n/
 src/TranslateVariants/
 src/Tippy/
 src/ScrollUpButton/
-src/SiteCommon/
 *.yml
 *.yaml
