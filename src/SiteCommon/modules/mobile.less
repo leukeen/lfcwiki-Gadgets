@@ -1,0 +1,101 @@
+/* 移动端优化 */
+@media only screen and (max-width: 768px) {
+	/* !important to ignore inline styles */
+
+	/* .mw-body-content to increase specificity */
+	.mw-body-content {
+		word-wrap: break-word;
+
+		table {
+			max-width: 92.5% !important;
+			margin-right: auto !important;
+			margin-left: auto !important;
+			float: none !important;
+			overflow: auto hidden;
+		}
+
+		/* 可视化编辑器创建的无 class 表格：改为纵向排列，避免固定宽度图片将表格撑出屏幕。
+		   仅匹配不属于 div 模板容器的无 class 表格，避免影响导航表等模板输出的结构。 */
+		.mw-parser-output section table:not([class], section div table) {
+			display: block;
+			width: 100% !important;
+			max-width: 100% !important;
+
+			> tbody,
+			> tbody > tr,
+			> tbody > tr > td,
+			> tbody > tr > th {
+				display: block;
+				width: auto !important;
+				box-sizing: border-box;
+			}
+
+			figure {
+				max-width: 100%;
+
+				/* 覆盖 Citizen 皮肤对表格内图片设置的 max-width: none */
+				img {
+					max-width: 100% !important;
+					height: auto;
+				}
+			}
+		}
+
+		.thumb {
+			margin: 0.5em auto;
+			clear: none;
+			float: none;
+		}
+
+		.thumbinner {
+			max-width: 92.5%;
+			box-sizing: border-box;
+			border: 0;
+			margin: 0 auto;
+			background-color: transparent;
+
+			.thumbimage {
+				max-width: 92.5%;
+				height: auto;
+			}
+		}
+
+		.thumbcaption {
+			text-align: center;
+
+			> .magnify {
+				display: none;
+			}
+		}
+
+		.image > img {
+			min-width: 20px;
+			max-width: 92.5%;
+			height: auto;
+		}
+
+		figure {
+			max-width: 92.5%;
+			box-sizing: border-box;
+
+			img {
+				max-width: 92.5%;
+				height: auto;
+			}
+
+			&[typeof~='mw:File/Thumb'] > a.mw-file-description::after {
+				display: none;
+			}
+		}
+
+		figcaption {
+			text-align: center;
+		}
+	}
+
+	#firstHeading .mw-editsection,
+	#coordinates,
+	#pt-talk-alert {
+		display: none;
+	}
+}

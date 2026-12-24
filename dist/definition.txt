@@ -16,6 +16,7 @@
 == compatibility ==
 * i18n[ResourceLoader|hidden|requiresES6|package]|i18n.js
 * JSX[ResourceLoader|hidden|requiresES6]|JSX.js
+* SiteCommon[ResourceLoader|default|hidden|requiresES6]|SiteCommon.css
 * SiteCommon_Templates[ResourceLoader|default|hidden|requiresES6]|SiteCommon_Templates.css
 * Tippy[ResourceLoader|hidden|requiresES6|package]|Tippy.js|Tippy.css
 * Util[ResourceLoader|dependencies=jquery.textSelection,mediawiki.api,mediawiki.ForeignApi,mediawiki.storage,user.options|hidden|requiresES6|package]|Util.js

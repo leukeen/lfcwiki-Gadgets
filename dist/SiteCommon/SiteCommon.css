@@ -1,0 +1,721 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-4.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-4.0}}'
+ *
+ * @base {@link https://zh.wikipedia.org/wiki/MediaWiki:Common.css}
+ * @base {@link https://zh.wikipedia.org/wiki/MediaWiki:Gadget-fontsize.css}
+ * @base {@link https://en.wikipedia.org/wiki/MediaWiki:Common.css}
+ * @base {@link https://en.wikipedia.org/wiki/MediaWiki:Gadget-responsiveContentBase.css}
+ * @base {@link https://www.mediawiki.org/wiki/Snippets/Horizontal_lists}
+ * @upstream {@link https://github.com/TopRealm/YsArchives-Gadgets/tree/master/src/SiteCommon}
+ * @source {@link https://github.com/leukeen/lfcwiki-Gadgets/tree/master/src/SiteCommon}
+ * @license CC-BY-SA-4.0 {@link https://wiki.leukeen.com/H:CC-BY-SA-4.0}
+ */
+/**
+ * +------------------------------------------------------------+
+ * |            === WARNING: GLOBAL GADGET FILE ===             |
+ * +------------------------------------------------------------+
+ * |       All changes should be made in the repository,        |
+ * |                otherwise they will be lost.                |
+ * +------------------------------------------------------------+
+ * |        Changes to this page may affect many users.         |
+ * | Please discuss changes by opening an issue before editing. |
+ * +------------------------------------------------------------+
+ */
+/* <nowiki> */
+
+/* src/SiteCommon/SiteCommon.less */
+ol.references,
+div.reflist {
+  margin-bottom: 0.5em;
+}
+div.reflist ol.references,
+div.notelist ol.references {
+  list-style-type: inherit;
+}
+ol.references .mw-extended-references {
+  margin-bottom: 0.3em;
+  margin-left: 1.25em;
+}
+ol.references li:target,
+span.citation:target,
+sup.reference:target {
+  background-color: #def;
+}
+a[rel="mw:referencedBy"]::before {
+  content: "^";
+  font-weight: bold;
+}
+span[rel="mw:referencedBy"]::before {
+  content: "^ ";
+}
+span[rel="mw:referencedBy"] > a::before {
+  font-weight: bold;
+}
+.mw-ref > a[data-mw-group=upper-roman]::after {
+  content: "[" counter(mw-Ref, upper-roman) "]";
+}
+.mw-ref > a[data-mw-group=lower-greek]::after {
+  content: "[" counter(mw-Ref, lower-greek) "]";
+}
+.mw-ref > a[data-mw-group=lower-roman]::after {
+  content: "[" counter(mw-Ref, lower-roman) "]";
+}
+.mw-ref > a[data-mw-group=lower-alpha]::after {
+  content: "[" counter(mw-Ref, lower-alpha) "]";
+}
+.mw-ref > a[data-mw-group=upper-alpha]::after {
+  content: "[" counter(mw-Ref, upper-alpha) "]";
+}
+@media screen, handheld, projection {
+  cite *.printonly {
+    display: none;
+  }
+}
+.clear {
+  clear: both;
+}
+.client-js .mw-special-Watchlist #watchlist-message,
+.client-js .collapsible:not(.mw-made-collapsible).collapsed > tbody > tr:not(:first-child) {
+  display: none;
+}
+.client-js .outercollapse .innercollapse.mw-collapsible:not(.mw-made-collapsible) > p,
+.client-js .outercollapse .innercollapse.mw-collapsible:not(.mw-made-collapsible) > table,
+.client-js .outercollapse .innercollapse.mw-collapsible:not(.mw-made-collapsible) > thead + tbody,
+.client-js .outercollapse .innercollapse.mw-collapsible:not(.mw-made-collapsible) tr:not(:first-child),
+.client-js .outercollapse .innercollapse.mw-collapsible:not(.mw-made-collapsible) .mw-collapsible-content {
+  display: none;
+}
+.wikitable.mw-collapsed caption {
+  display: block;
+}
+.mw-parser-output .mw-collapsible-toggle:not(.cdx-button),
+.mw-parser-output .gadget-collapsible-toggler:not(.cdx-button),
+.mw-parser-output section .mw-collapsible-toggle:not(.cdx-button),
+.mw-parser-output section .gadget-collapsible-toggler:not(.cdx-button) {
+  padding-right: 0.2em;
+  padding-left: 0.2em;
+  font-weight: normal;
+}
+.mw-collapsible-leftside-toggle .mw-collapsible-toggle,
+.mw-collapsible-leftside-toggle .gadget-collapsible-toggler {
+  float: left;
+}
+.mw-parser-output a.extiw:not([href*="leukeen.com"]):not([href*="s4.pw"]),
+.mw-parser-output section a.extiw:not([href*="leukeen.com"]):not([href*="s4.pw"]) {
+  color: #062;
+}
+.mw-parser-output a.extiw:not([href*="leukeen.com"]):not([href*="s4.pw"]):visited,
+.mw-parser-output section a.extiw:not([href*="leukeen.com"]):not([href*="s4.pw"]):visited {
+  color: #084;
+}
+:root {
+  --hlist-colon: "：";
+  --hlist-separator: " · ";
+  --hlist-par-left: "（";
+  --hlist-par-right: "）";
+}
+.hlist {
+  margin-left: 0;
+}
+.hlist dl,
+.hlist ol,
+.hlist ul,
+dl.hlist,
+ol.hlist,
+ul.hlist {
+  padding-left: 0;
+  margin: 0 !important;
+}
+.hlist dl::after,
+.hlist ol::after,
+.hlist ul::after,
+dl.hlist::after,
+ol.hlist::after,
+ul.hlist::after {
+  white-space: normal;
+}
+dl.hlist::after,
+ol.hlist::after,
+ul.hlist::after {
+  white-space: normal;
+}
+dl.hlist:last-child::after,
+ol.hlist:last-child::after,
+ul.hlist:last-child::after {
+  content: none;
+}
+.hlist dl dl,
+.hlist ol dl,
+.hlist ul dl,
+.hlist dl ol,
+.hlist ol ol,
+.hlist ul ol,
+.hlist dl ul,
+.hlist ol ul,
+.hlist ul ul {
+  display: inline;
+}
+.hlist dl dl::before,
+.hlist ol dl::before,
+.hlist ul dl::before,
+.hlist dl ol::before,
+.hlist ol ol::before,
+.hlist ul ol::before,
+.hlist dl ul::before,
+.hlist ol ul::before,
+.hlist ul ul::before {
+  content: "（";
+  content: var(--hlist-par-left, "（");
+}
+.hlist dl dl::after,
+.hlist ol dl::after,
+.hlist ul dl::after,
+.hlist dl ol::after,
+.hlist ol ol::after,
+.hlist ul ol::after,
+.hlist dl ul::after,
+.hlist ol ul::after,
+.hlist ul ul::after {
+  content: "）";
+  content: var(--hlist-par-right, "）");
+}
+.hlist.inline,
+.hlist.inline dl,
+.hlist.inline ol,
+.hlist.inline ul {
+  display: inline;
+}
+.hlist .mw-empty-elt,
+.hlist .mw-empty-li {
+  display: none;
+}
+.hlist dd,
+.hlist dt,
+.hlist li {
+  display: inline;
+  margin: 0 !important;
+}
+.hlist dd::after,
+.hlist li::after {
+  content: " · ";
+  content: var(--hlist-separator, " · ");
+  font-weight: bold;
+}
+.hlist dd:last-child::after,
+.hlist li:last-child::after {
+  content: none;
+}
+.hlist dt::after {
+  content: "：";
+  content: var(--hlist-colon, "：");
+}
+.hlist dt:last-child::after {
+  content: none;
+}
+.hlist-pipe dd::after,
+.hlist-pipe li::after {
+  content: " | ";
+  font-weight: normal;
+}
+.hlist-hyphen dd::after,
+.hlist-hyphen li::after {
+  content: " - ";
+  font-weight: normal;
+}
+.hlist-comma dd::after,
+.hlist-comma li::after {
+  content: "、";
+  font-weight: normal;
+}
+.hlist.hnum ol li {
+  counter-increment: level1;
+}
+.hlist.hnum ol li::before {
+  content: counter(level1) " ";
+}
+.hlist.hnum ol ol li {
+  counter-increment: level2;
+}
+.hlist.hnum ol ol li::before {
+  content: counter(level2) " ";
+}
+.plainlist ul,
+.plainlist ol,
+ul.plainlist,
+ol.plainlist {
+  margin-left: 0 !important;
+  list-style: none none !important;
+}
+.plainlist li {
+  margin-bottom: 0;
+}
+ul.cslist,
+ul.sslist,
+ol.cslist,
+ol.sslist {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.cslist li,
+.sslist li {
+  display: inline-block;
+  margin: 0;
+}
+.cslist li::after {
+  content: "，";
+}
+.cslist li::after:last-child::after {
+  content: none;
+}
+.sslist li::after {
+  content: "；";
+}
+.sslist li::after:last-child::after {
+  content: none;
+}
+.ui-dialog {
+  max-width: 90%;
+  max-width: calc(100% - 2em);
+}
+@media only screen and (max-width: 768px) {
+  .mw-body-content {
+    word-wrap: break-word;
+  }
+  .mw-body-content table {
+    max-width: 92.5% !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    float: none !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overflow: auto hidden;
+  }
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody,
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody > tr,
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody > tr > td,
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) > tbody > tr > th {
+    display: block;
+    width: auto !important;
+    box-sizing: border-box;
+  }
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) figure {
+    max-width: 100%;
+  }
+  .mw-body-content .mw-parser-output section table:not([class]):not(section div table) figure img {
+    max-width: 100% !important;
+    height: auto;
+  }
+  .mw-body-content .thumb {
+    margin: 0.5em auto;
+    clear: none;
+    float: none;
+  }
+  .mw-body-content .thumbinner {
+    max-width: 92.5%;
+    box-sizing: border-box;
+    border: 0;
+    margin: 0 auto;
+    background-color: transparent;
+  }
+  .mw-body-content .thumbinner .thumbimage {
+    max-width: 92.5%;
+    height: auto;
+  }
+  .mw-body-content .thumbcaption {
+    text-align: center;
+  }
+  .mw-body-content .thumbcaption > .magnify {
+    display: none;
+  }
+  .mw-body-content .image > img {
+    min-width: 20px;
+    max-width: 92.5%;
+    height: auto;
+  }
+  .mw-body-content figure {
+    max-width: 92.5%;
+    box-sizing: border-box;
+  }
+  .mw-body-content figure img {
+    max-width: 92.5%;
+    height: auto;
+  }
+  .mw-body-content figure[typeof~="mw:File/Thumb"] > a.mw-file-description::after {
+    display: none;
+  }
+  .mw-body-content figcaption {
+    text-align: center;
+  }
+  #firstHeading .mw-editsection,
+  #coordinates,
+  #pt-talk-alert {
+    display: none;
+  }
+}
+.noedit .editsection,
+.noedit .mw-editsection {
+  display: none;
+}
+:root,
+:root:lang(zh),
+:root:lang(zh-hans) {
+  --fonts-sans:
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Helvetica Neue",
+    "Source Sans Pro",
+    "Source Sans 3",
+    "DejaVu Sans",
+    "Liberation Sans",
+    "Helvetica",
+    "Roboto",
+    "Inter",
+    "Arial",
+    "SFProDisplay-Regular",
+    "PingFang SC",
+    "Source Han Sans SC",
+    "Noto Sans CJK SC",
+    "Microsoft YaHei",
+    "WenQuanYi Micro Hei",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    sans-serif;
+  --fonts-serif:
+    "Source Serif 4",
+    "DejaVu Serif",
+    "Liberation Serif",
+    "Linux Libertine",
+    "Georgia",
+    "Calibri",
+    "Times New Roman",
+    "Source Han Serif SC",
+    "Noto Serif CJK SC",
+    "STSong SC",
+    "STSong",
+    "SimSun",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    serif;
+  --fonts-monospace:
+    "Source Han Mono SC",
+    "Source Han Mono",
+    "Source Code Pro",
+    "Consolas",
+    "JetBrains Mono",
+    "Menlo",
+    "Roboto Mono",
+    "Monaco",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Courier New",
+    "Courier",
+    "SFMono-Regular",
+    "Microsoft YaHei",
+    "SimSun",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    monospace;
+}
+:root:lang(zh-hant) {
+  --fonts-sans:
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Helvetica Neue",
+    "Source Sans Pro",
+    "Source Sans 3",
+    "DejaVu Sans",
+    "Liberation Sans",
+    "Helvetica",
+    "Roboto",
+    "Inter",
+    "Arial",
+    "SFProDisplay-Regular",
+    "PingFang TC",
+    "Source Han Sans TC",
+    "Noto Sans CJK TC",
+    "Microsoft JhengHei",
+    "WenQuanYi Micro Hei",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    sans-serif;
+  --fonts-serif:
+    "Source Serif 4",
+    "DejaVu Serif",
+    "Liberation Serif",
+    "Linux Libertine",
+    "Georgia",
+    "Calibri",
+    "Times New Roman",
+    "Source Han Serif SC",
+    "Noto Serif CJK SC",
+    "STSong SC",
+    "STSong",
+    "SimSun",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    serif;
+  --fonts-monospace:
+    "Source Han Mono TC",
+    "Source Han Mono",
+    "Source Code Pro",
+    "Consolas",
+    "JetBrains Mono",
+    "Menlo",
+    "Roboto Mono",
+    "Monaco",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Courier New",
+    "Courier",
+    "SFMono-Regular",
+    "Microsoft JhengHei",
+    "MingLiU",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    monospace;
+}
+html {
+  -moz-tab-size: 4;
+  -o-tab-size: 4;
+  tab-size: 4;
+  font-family:
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Helvetica Neue",
+    "Source Sans Pro",
+    "Source Sans 3",
+    "DejaVu Sans",
+    "Liberation Sans",
+    "Helvetica",
+    "Roboto",
+    "Inter",
+    "Arial",
+    "SFProDisplay-Regular",
+    "PingFang SC",
+    "Source Han Sans SC",
+    "Noto Sans CJK SC",
+    "Microsoft YaHei",
+    "WenQuanYi Micro Hei",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    sans-serif;
+  font-family: var(--fonts-sans, sans-serif);
+}
+cite {
+  font-style: normal;
+}
+dfn {
+  font-style: inherit;
+}
+q {
+  quotes: "“" "”" "‘" "’";
+}
+html:lang(zh-hant) q {
+  quotes: "「" "」" "『" "』";
+}
+html:lang(en) q {
+  quotes: '"' '"' "'" "'";
+}
+big {
+  font-size: 1.2em;
+}
+small {
+  font-size: 0.9em;
+}
+rt big {
+  font-size: 0.9em;
+}
+hr {
+  margin: 0.5em 0;
+}
+body,
+input {
+  font-family:
+    "-apple-system",
+    "BlinkMacSystemFont",
+    "Helvetica Neue",
+    "Source Sans Pro",
+    "Source Sans 3",
+    "DejaVu Sans",
+    "Liberation Sans",
+    "Helvetica",
+    "Roboto",
+    "Inter",
+    "Arial",
+    "SFProDisplay-Regular",
+    "PingFang SC",
+    "Source Han Sans SC",
+    "Noto Sans CJK SC",
+    "Microsoft YaHei",
+    "WenQuanYi Micro Hei",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    sans-serif;
+  font-family: var(--fonts-sans, sans-serif);
+}
+.mw-body dt,
+.mw-body h1,
+.mw-body h2,
+.mw-body h3,
+.mw-body h4,
+.mw-body h5,
+.mw-body h6 {
+  font-family:
+    "Source Serif 4",
+    "DejaVu Serif",
+    "Liberation Serif",
+    "Linux Libertine",
+    "Georgia",
+    "Calibri",
+    "Times New Roman",
+    "Source Han Serif SC",
+    "Noto Serif CJK SC",
+    "STSong SC",
+    "STSong",
+    "SimSun",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    serif;
+  font-family: var(--fonts-serif, serif);
+}
+.content code,
+.content kbd,
+.content pre,
+.content samp,
+.screenplay,
+.ve-ui-mwWikitextSurface .ve-ce-attachedRootNode,
+div.CodeMirror,
+.mw-editfont-monospace,
+code,
+kbd,
+pre,
+samp,
+tt {
+  font-family:
+    "Source Han Mono SC",
+    "Source Han Mono",
+    "Source Code Pro",
+    "Consolas",
+    "JetBrains Mono",
+    "Menlo",
+    "Roboto Mono",
+    "Monaco",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Courier New",
+    "Courier",
+    "SFMono-Regular",
+    "Microsoft YaHei",
+    "SimSun",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    emoji,
+    monospace !important;
+  font-family: var(--fonts-monospace, monospace) !important;
+}
+.nounderlines a {
+  -webkit-text-decoration: none !important;
+  text-decoration: none !important;
+}
+.transborder {
+  border: solid transparent;
+}
+#mw-content-text u,
+#mw-content-text a:hover,
+#mw-content-text a:visited:hover {
+  text-underline-offset: 0.125rem;
+}
+figure[typeof~="mw:File/Thumb"],
+figure[typeof~="mw:File/Frame"],
+.thumbinner {
+  min-width: 100px;
+}
+.toc,
+#toc {
+  clear: left;
+}
+@media screen and (max-width: 720px) {
+  .toc,
+  #toc {
+    clear: both;
+  }
+}
+.wikitable td ul,
+.wikitable td ol,
+.wikitable td dl {
+  text-align: left;
+}
+.wikitable.plainrowheaders th[scope=row] {
+  font-weight: normal;
+  text-align: left;
+}
+.nowrap,
+.nowrap a::before,
+.nowrap .selflink::before {
+  white-space: nowrap;
+}
+.CodeMirror-wrap pre.CodeMirror-line,
+.CodeMirror-wrap pre.CodeMirror-line-like {
+  word-break: break-all;
+}
+pre,
+.mw-code,
+.mw-highlight,
+.ve-init-mw-desktopArticleTarget .CodeMirror-code,
+.ve-init-mw-desktopArticleTarget .CodeMirror-code *,
+.ve-init-mw-desktopArticleTarget .ve-ui-mwWikitextSurface .ve-ce-paragraphNode {
+  line-break: anywhere !important;
+  word-break: break-all !important;
+  word-wrap: break-word !important;
+}
+pre,
+.mw-code,
+.mw-highlight {
+  white-space: pre-wrap !important;
+}
+span.texhtml,
+sup.reference a,
+.nowrap,
+.nowraplinks a {
+  white-space: nowrap;
+}
+.nowraplinks a::before,
+.nowraplinks .selflink::before {
+  content: " ";
+  font-size: 0;
+  white-space: normal;
+}
+.nowraplinks .nowrap a::before,
+.nowraplinks .nowrap .selflink::before {
+  white-space: nowrap;
+}
+
+/* </nowiki> */
+
