@@ -23,7 +23,7 @@ const getVeEditHref = (): string => {
 
 /**
  * 新建 #ca-edit：拿同栏的「阅读」当模板克隆，按钮类、li 结构、图标容器都继承下来，
- * 只改 id、跳转地址、图标和文字，因此不需要硬编码 Citizen 的按钮类名。
+ * 再清掉模板自带的提示残留，改 id、跳转地址、图标和文字，因此不需要硬编码 Citizen 的按钮类名。
  */
 const createEditPortlet = (): void => {
 	const list: HTMLElement | null = document.querySelector('#p-views .citizen-menu__content-list');
@@ -43,8 +43,19 @@ const createEditPortlet = (): void => {
 		return;
 	}
 
+	const editLabel: string = getMessage('Edit');
+
+	/*
+	 * 克隆只继承按钮骨架与类名，模板「阅读」自带的提示与读屏标签一律剥离。
+	 * 留着残留的 title / data-lfc-tooltip，HeaderTooltip 会把它当成编辑按钮的提示，
+	 * 悬浮框与读屏标签就会错成「查看此页面」。
+	 */
+	for (const attribute of ['title', 'data-lfc-tooltip']) {
+		anchor.removeAttribute(attribute);
+	}
+
 	anchor.setAttribute('href', getVeEditHref());
-	anchor.setAttribute('aria-label', getMessage('Edit'));
+	anchor.setAttribute('aria-label', editLabel);
 
 	/*
 	 * 图标类照求闻 LoginToEdit/modules/initDialog.ts：Citizen 的图标集
@@ -60,7 +71,7 @@ const createEditPortlet = (): void => {
 	const label: HTMLElement | null = anchor.lastElementChild as HTMLElement | null;
 
 	if (label && label !== icon) {
-		label.textContent = getMessage('Edit');
+		label.textContent = editLabel;
 	}
 
 	list.prepend(item);

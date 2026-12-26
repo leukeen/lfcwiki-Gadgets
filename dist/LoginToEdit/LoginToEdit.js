@@ -236,15 +236,19 @@ var createEditPortlet = () => {
   if (!anchor) {
     return;
   }
+  const editLabel = getMessage("Edit");
+  for (const attribute of ["title", "data-lfc-tooltip"]) {
+    anchor.removeAttribute(attribute);
+  }
   anchor.setAttribute("href", getVeEditHref());
-  anchor.setAttribute("aria-label", getMessage("Edit"));
+  anchor.setAttribute("aria-label", editLabel);
   const icon = anchor.querySelector(".citizen-ui-icon");
   if (icon) {
     icon.className = "citizen-ui-icon mw-ui-icon-wikimedia-edit";
   }
   const label = anchor.lastElementChild;
   if (label && label !== icon) {
-    label.textContent = getMessage("Edit");
+    label.textContent = editLabel;
   }
   list.prepend(item);
 };
