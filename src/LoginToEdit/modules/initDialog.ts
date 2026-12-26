@@ -44,6 +44,7 @@ const createEditPortlet = (): void => {
 	}
 
 	const editLabel: string = getMessage('Edit');
+	const editTooltip: string = mw.msg('tooltip-ca-ve-edit');
 
 	/*
 	 * 克隆只继承按钮骨架与类名，模板「阅读」自带的提示与读屏标签一律剥离。
@@ -55,7 +56,10 @@ const createEditPortlet = (): void => {
 	}
 
 	anchor.setAttribute('href', getVeEditHref());
-	anchor.setAttribute('aria-label', editLabel);
+	/* accesskey 走浏览器原生快捷键，Alt+V 激活链接；title 后缀供 HeaderTooltip 拆成键帽 */
+	anchor.setAttribute('accesskey', 'v');
+	anchor.setAttribute('title', `${editTooltip} [alt-v]`);
+	anchor.setAttribute('aria-label', editTooltip);
 
 	/*
 	 * 图标类照求闻 LoginToEdit/modules/initDialog.ts：Citizen 的图标集
@@ -371,13 +375,15 @@ const armDialog = (variant: DialogVariant = 'viewsource'): void => {
 };
 
 /**
- * 接管假编辑按钮的点击：只处理左键原样点击，右键与修饰键点击交回浏览器，
+ * 接管假编辑按钮的点击：只处理左键原样点击，右键与新标签打开的修饰键点击交回浏览器，
  * 否则「在新标签打开」这类行为会被一并吃掉。
+ *
+ * altKey 是 accesskey（Alt+V）的触发键，不算新标签修饰键，需要放行。
  *
  * @param {MouseEvent} event 点击事件
  */
 const handleEditClick = (event: MouseEvent): void => {
-	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) {
 		return;
 	}
 

@@ -237,11 +237,14 @@ var createEditPortlet = () => {
     return;
   }
   const editLabel = getMessage("Edit");
+  const editTooltip = mw.msg("tooltip-ca-ve-edit");
   for (const attribute of ["title", "data-lfc-tooltip"]) {
     anchor.removeAttribute(attribute);
   }
   anchor.setAttribute("href", getVeEditHref());
-  anchor.setAttribute("aria-label", editLabel);
+  anchor.setAttribute("accesskey", "v");
+  anchor.setAttribute("title", `${editTooltip} [alt-v]`);
+  anchor.setAttribute("aria-label", editTooltip);
   const icon = anchor.querySelector(".citizen-ui-icon");
   if (icon) {
     icon.className = "citizen-ui-icon mw-ui-icon-wikimedia-edit";
@@ -423,7 +426,7 @@ var armDialog = (variant = "viewsource") => {
 };
 var handleEditClick = (event) => {
   var _event$target, _event$target$closest;
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) {
     return;
   }
   const anchor = (_event$target = event.target) === null || _event$target === void 0 || (_event$target$closest = _event$target.closest) === null || _event$target$closest === void 0 ? void 0 : _event$target$closest.call(_event$target, "#ca-edit a");
