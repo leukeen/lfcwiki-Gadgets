@@ -77,6 +77,11 @@ var getI18nMessages = () => {
       en: "Edit",
       "zh-hans": "编辑",
       "zh-hant": "編輯"
+    }),
+    EditTooltip: (0, import_ext_gadget.localize)({
+      en: "Edit this page",
+      "zh-hans": "编辑该页面",
+      "zh-hant": "編輯此頁面"
     })
   };
 };
@@ -237,7 +242,7 @@ var createEditPortlet = () => {
     return;
   }
   const editLabel = getMessage("Edit");
-  const editTooltip = mw.msg("tooltip-ca-ve-edit");
+  const editTooltip = getMessage("EditTooltip");
   for (const attribute of ["title", "data-lfc-tooltip"]) {
     anchor.removeAttribute(attribute);
   }

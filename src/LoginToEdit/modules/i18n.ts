@@ -42,6 +42,11 @@ const getI18nMessages = () => {
 			'zh-hans': '编辑',
 			'zh-hant': '編輯',
 		}),
+		EditTooltip: localize({
+			en: 'Edit this page',
+			'zh-hans': '编辑该页面',
+			'zh-hant': '編輯此頁面',
+		}),
 	};
 };
 

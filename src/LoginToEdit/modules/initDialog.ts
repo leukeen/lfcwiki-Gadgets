@@ -44,7 +44,7 @@ const createEditPortlet = (): void => {
 	}
 
 	const editLabel: string = getMessage('Edit');
-	const editTooltip: string = mw.msg('tooltip-ca-ve-edit');
+	const editTooltip: string = getMessage('EditTooltip');
 
 	/*
 	 * 克隆只继承按钮骨架与类名，模板「阅读」自带的提示与读屏标签一律剥离。
