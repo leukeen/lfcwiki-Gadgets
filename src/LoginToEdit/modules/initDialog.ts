@@ -58,7 +58,7 @@ const createEditPortlet = (): void => {
 	anchor.setAttribute('href', getVeEditHref());
 	/* accesskey 走浏览器原生快捷键，Alt+V 激活链接；title 后缀供 HeaderTooltip 拆成键帽 */
 	anchor.setAttribute('accesskey', 'v');
-	anchor.setAttribute('title', `${editTooltip} [alt-v]`);
+	anchor.setAttribute('title', `${editTooltip}\u200B[alt-v]`);
 	anchor.setAttribute('aria-label', editTooltip);
 
 	/*

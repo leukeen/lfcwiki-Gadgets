@@ -248,7 +248,7 @@ var createEditPortlet = () => {
   }
   anchor.setAttribute("href", getVeEditHref());
   anchor.setAttribute("accesskey", "v");
-  anchor.setAttribute("title", `${editTooltip} [alt-v]`);
+  anchor.setAttribute("title", `${editTooltip}​[alt-v]`);
   anchor.setAttribute("aria-label", editTooltip);
   const icon = anchor.querySelector(".citizen-ui-icon");
   if (icon) {
