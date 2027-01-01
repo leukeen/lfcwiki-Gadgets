@@ -1,0 +1,10 @@
+/**
+ * SPDX-License-Identifier: CC-BY-SA-3.0 OR CC-BY-NC-SA-3.0
+ * _addText: '{{Gadget Header|license=CC-BY-SA-3.0 OR CC-BY-NC-SA-3.0}}'
+ *
+ * @base {@link https://dev.fandom.com/wiki/MediaWiki:ZHVariantFlags.css}
+ * @source {@link https://github.com/leukeen/lfcwiki-Gadgets/tree/master/src/ZHVariantFlags}
+ * @license CC-BY-SA-3.0 OR CC-BY-NC-SA-3.0 {@link https://wiki.leukeen.com/H:CC-BY-SA-3.0}
+ * @author Winston Sung
+ * @author Magiczocker
+ */

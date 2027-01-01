@@ -46,7 +46,9 @@ const build = async () => {
 						gadgetFiles += scriptFileNames ? `${scriptFileNames}|` : '';
 					}
 				} else if (style || styles?.length) {
+					const {externalPackages} = definition;
 					const builtStyleFileNames = await buildFiles(gadgetName, 'style', {
+						externalPackages,
 						licenseText,
 						files: generateFileArray(style, styles),
 					});

@@ -426,10 +426,22 @@ const buildScript = async (
  * @private
  * @param {string} gadgetName
  * @param {string} styleFileName
- * @param {string|undefined} licenseText
+ * @param {Object} object
+ * @param {DefaultDefinition['externalPackages']|undefined} object.externalPackages
+ * @param {string|undefined} object.licenseText
  * @return {Promise<string>}
  */
-const buildStyle = async (gadgetName: string, styleFileName: string, licenseText: string | undefined) => {
+const buildStyle = async (
+	gadgetName: string,
+	styleFileName: string,
+	{
+		externalPackages,
+		licenseText,
+	}: {
+		externalPackages: DefaultDefinition['externalPackages'] | undefined;
+		licenseText: string | undefined;
+	}
+) => {
 	// The Less file is always compiled into a CSS file, so replace the extension directly
 	const outputFileName = styleFileName.replace(/\.less$/, '.css');
 
@@ -437,6 +449,7 @@ const buildStyle = async (gadgetName: string, styleFileName: string, licenseText
 	const outputFilePath = path.join(__rootDir, `dist/${gadgetName}/${outputFileName}`);
 
 	const builtFiles = await build(inputFilePath, outputFilePath, {
+		externalPackages,
 		licenseText,
 	});
 	const buildOutput = builtFiles[0]!.text;
@@ -475,9 +488,11 @@ async function buildFiles(
 	gadgetName: string,
 	type: 'style',
 	{
+		externalPackages,
 		files,
 		licenseText,
 	}: {
+		externalPackages?: DefaultDefinition['externalPackages'];
 		files: string[];
 		licenseText: string | undefined;
 	}
@@ -512,7 +527,7 @@ async function buildFiles(
 				);
 				break;
 			case 'style':
-				outputFileNames.push(await buildStyle(gadgetName, fileName, licenseText));
+				outputFileNames.push(await buildStyle(gadgetName, fileName, {externalPackages, licenseText}));
 		}
 	}
 
