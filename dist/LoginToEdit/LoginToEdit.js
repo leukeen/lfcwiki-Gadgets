@@ -473,6 +473,7 @@ var boot = () => {
   if (wgUserName) {
     return;
   }
+  document.documentElement.classList.add("logintoedit-anon");
   initDialog();
 };
 void (0, import_ext_gadget2.getBody)().then(boot);

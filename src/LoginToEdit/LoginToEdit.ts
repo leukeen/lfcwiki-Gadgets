@@ -22,6 +22,9 @@ const boot = (): void => {
 		return;
 	}
 
+	// 标识匿名访客，供样式层把只读 VE 的光标规则限定在访客侧；登录用户不挂这个类，规则不命中
+	document.documentElement.classList.add('logintoedit-anon');
+
 	initDialog();
 };
 

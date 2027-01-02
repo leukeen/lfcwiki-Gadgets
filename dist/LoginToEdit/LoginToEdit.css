@@ -28,6 +28,9 @@
 #ca-viewsource-sticky-header {
   display: none;
 }
+.logintoedit-anon .ve-ce-surface .ve-ce-attachedRootNode {
+  caret-color: currentColor;
+}
 
 /* esbuild-css-modules-plugin-ns-css:src/LoginToEdit/modules/ctaDialog.module.less */
 .ctaDialog-module__actions_wtJz3q__4100 {

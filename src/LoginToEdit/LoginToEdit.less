@@ -11,3 +11,13 @@
 #ca-viewsource-sticky-header {
 	display: none;
 }
+
+// 匿名只读进 VE 时，上游 RootNode.less 把光标藏成透明（.ve-ce-surface-readOnly
+// .ve-ce-attachedRootNode 的 caret-color: transparent），访客看不到插入点。这里在小工具层
+// 恢复光标可见：颜色取 currentColor，对应上游失焦的 collapsed 光标——SelectionManager.js
+// 对失焦插入点取当前节点文字色、光标条边框用该颜色，这里跟随正文文字色，暗色模式自适应。
+// 规则挂在 JS 判匿名后加的 .logintoedit-anon 标识类下，登录用户（含机器人）不命中；
+// 三层类选择器特异性高于上游 readOnly 规则，无需 !important。
+.logintoedit-anon .ve-ce-surface .ve-ce-attachedRootNode {
+	caret-color: currentColor;
+}
