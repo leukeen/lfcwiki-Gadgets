@@ -14,10 +14,15 @@
 
 // 匿名只读进 VE 时，上游 RootNode.less 把光标藏成透明（.ve-ce-surface-readOnly
 // .ve-ce-attachedRootNode 的 caret-color: transparent），访客看不到插入点。这里在小工具层
-// 恢复光标可见：颜色取 currentColor，对应上游失焦的 collapsed 光标——SelectionManager.js
-// 对失焦插入点取当前节点文字色、光标条边框用该颜色，这里跟随正文文字色，暗色模式自适应。
-// 规则挂在 JS 判匿名后加的 .logintoedit-anon 标识类下，登录用户（含机器人）不命中；
-// 三层类选择器特异性高于上游 readOnly 规则，无需 !important。
-.logintoedit-anon .ve-ce-surface .ve-ce-attachedRootNode {
-	caret-color: currentColor;
+// 恢复光标可见。颜色对齐上游失焦光标：deactivated-collapsed 的 1px 矩形（SelectionManager.less）
+// 背景取当前节点前景墨色、外层矩形组叠 0.15 透明度，叠白底呈浅灰。原生 caret 不支持元素
+// opacity，用 color-mix 把前景色按 15% 与透明混合复刻同一观感；基底随主题前景色走，暗色
+// 模式自动翻转。
+// 规则挂在 JS 判匿名后加的 .logintoedit-anon 标识类下，登录用户（含机器人）不命中；选择器
+// 层级镜像上游只读表面，三层类特异性高于上游 readOnly 规则，无需 !important。先给一行
+// currentColor 兜底：不识别 color-mix 的内核会丢弃第二条声明，保留兜底光标仍可见，不会
+// 又落回上游透明。
+.logintoedit-anon .ve-ce-surface-readOnly .ve-ce-attachedRootNode {
+	caret-color: currentcolor;
+	caret-color: color-mix(in srgb, currentcolor 15%, transparent);
 }
